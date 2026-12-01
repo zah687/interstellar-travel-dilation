@@ -1,0 +1,22 @@
+# schedules a calcultation every 15 min using travel:1.0 image
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: travel-calculation-cronjob
+spec:
+  schedule: "*/15 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: travel
+              image: travel:1.0
+              args: ["7", "80"]
+          restartPolicy: Never
+
+
+
+
+
+

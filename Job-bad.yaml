@@ -1,0 +1,17 @@
+
+# runs a job with invalid speed (150 speed of light)
+# observe failure in Kubernetes
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: travel-calculation-bad-job
+spec:
+  template:
+    spec:
+      containers:
+        - name: travel
+          image: travel:1.0
+          args: ["1", "150"]
+          #parameters for function
+      restartPolicy: Never
+  backoffLimit: 1
