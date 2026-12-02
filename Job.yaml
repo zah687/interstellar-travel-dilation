@@ -1,0 +1,19 @@
+
+#This file tells kubernetes to run a one time task (job)
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: travel-calculation-job
+  # Name used to inspect the job later
+
+spec:
+  template:
+    spec:
+      containers:
+        - name: travel
+          image: travel:1.0
+          args: ["1", "50"]
+          # Passes destination "1" and speed "50" to /usr/local/bin/travel
+      restartPolicy: Never
+  backoffLimit: 2
