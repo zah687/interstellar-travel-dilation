@@ -1,0 +1,28 @@
+# Runs web server and integration tests on pushes and pull requests to main
+
+# Builds travel:1.0 so server.py can execute calculations during test-web.sh
+
+#Focuses on web interface 
+name: Web Integration CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test-website:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t travel:1.0 .
+
+      - name: Run web integration tests
+        run: |
+          chmod +x test-web.sh
+          ./test-web.sh
