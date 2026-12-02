@@ -1,0 +1,31 @@
+
+#downloads repository onto an ubuntu runner
+#builds travel.c docker image using dockerfile
+# runs ./test.sh to check that the c program and tests pass
+
+
+#automatically run build and tests steps in GitHub Actions when code is pushed to main
+
+name: C and Docker CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t travel:1.0 .
+
+      - name: Run C unit tests
+        run: |
+          chmod +x test.sh
+          ./test.sh
