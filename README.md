@@ -61,5 +61,10 @@ Calculation Engine (travel.c )
    ▼
 Response back to server.py -> index.html 
 
-
+Steps to launch program (BUILD, RUN, TEST)
+- git clone repository
+-running ls to show files
+-build docker image: docker build -t travel:1.0 .
+-run: python3 server.py 
+-Go to http://localhost:8000
 
