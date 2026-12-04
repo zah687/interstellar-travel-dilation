@@ -17,7 +17,7 @@ Interstellar journey and time-dilation calculator in C-comparing Earth time vs s
 - **`travel.c` (Calculation Engine):** 
 Computes travel durations (Earth time vs. ship time) using relativistic time-dilation formulas from the chosen destination distance and speed percentage.
 
-- **server.py (Backend):** Bridges the web interface and the calculation logic, handling requests and returning the computed time-dilation results.
+- **server.py (Backend, HTTP):** Bridges the web interface and the calculation logic, handling requests and returning the computed time-dilation results.
 
 
 - **index.html (Frontend):** Provides the destination dropdown, speed selector (`1%`–`99%`), adaptive visuals (such as showing real celestial bodies like Saturn) and side by side Earth vs. ship time readouts.
@@ -54,7 +54,7 @@ Browser (index.html)
    │  selects destination (1–13) & speed (1%–99% of c)
    ▼
 Backend (server.py)
-   │  validates/forwards request
+   │  validates HTTP request
    ▼
 Calculation Engine (travel.c )
    │  computes Earth time & ship time
