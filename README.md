@@ -68,3 +68,8 @@ Steps to launch program (BUILD, RUN, TEST)
 -run: python3 server.py 
 -Go to http://localhost:8000
 
+## Inspiration
+
+This project was inspired by the **Miller's Planet** sequence in Christopher Nolan's film *Interstellar* (2014). Orbiting near the supermassive black hole Gargantua, the ocean planet experiences extreme gravitational time dilation where **1 hour on the surface equals 7 years on Earth**—causing a brief 3-hour mission to span more than 23 years of Earth time.
+
+Watching how dramatically relativistic physics separates ship time from Earth time sparked the idea to build an interactive calculator in C and Python that lets users explore space travel durations and time dilation firsthand.
